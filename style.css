@@ -1,0 +1,293 @@
+:root {
+    --main-color: #d3ad7f;
+    --black: #13131a;
+    --bg: #010103;
+    --border: .1rem solid rgba(255,255,255,.3);
+}
+
+* {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    outline: none; border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-padding-top: 9rem;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(255, 255, 255, 0.6)), url('OIP (1).jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 7%;
+    border-bottom: var(--border);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+}
+
+.header .logo img { height: 6rem; }
+
+.header .navbar a {
+    margin: 0 1rem;
+    font-size: 1.6rem;
+    color: #fff;
+}
+
+.header .navbar a:hover {
+    color: var(--main-color);
+    border-bottom: .1rem solid var(--main-color);
+    padding-bottom: .5rem;
+}
+
+.header .icons div, .header .icons a {
+    cursor: pointer;
+    font-size: 2.5rem;
+    margin-left: 2rem;
+    color: #fff;
+}
+
+.header .icons div:hover, .header .icons a:hover { color: var(--main-color); }
+
+/* Search Form */
+.header .search-form {
+    position: absolute;
+    top: 115%; right: 7%;
+    background: #fff;
+    width: 50rem;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    transform: scaleY(0);
+    transform-origin: top;
+}
+
+.header .search-form.active { transform: scaleY(1); }
+
+.header .search-form input {
+    height: 100%; width: 100%;
+    font-size: 1.6rem;
+    color: var(--black);
+    padding: 1rem;
+    text-transform: none;
+}
+
+.header .search-form label {
+    cursor: pointer;
+    font-size: 2.2rem;
+    margin-right: 1.5rem;
+    color: var(--black);
+}
+
+/* Home Section */
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)), url('https://images.unsplash.com/photo-1447933631533-02b2a4d9584e?auto=format&fit=crop&q=80&w=1974');
+    background-size: cover;
+    background-position: center;
+}
+
+.home .content { max-width: 60rem; margin-left: 7%; }
+
+.home .content h3 { font-size: 6rem; text-transform: uppercase; color: #fff; }
+
+.home .content p {
+    font-size: 2rem;
+    font-weight: lighter;
+    line-height: 1.8;
+    padding: 1rem 0;
+    color: #eee;
+}
+
+.btn {
+    margin-top: 1rem;
+    display: inline-block;
+    padding: .9rem 3rem;
+    font-size: 1.7rem;
+    color: #fff;
+    background: var(--main-color);
+    cursor: pointer;
+}
+
+.btn:hover { letter-spacing: .2rem; }
+
+.heading {
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    padding-bottom: 3.5rem;
+    font-size: 4rem;
+}
+
+.heading span { color: var(--main-color); text-transform: uppercase; }
+
+/* About Section */
+.about { padding: 2rem 7%; background: var(--black); }
+
+.about .row { display: flex; align-items: center; background: var(--bg); flex-wrap: wrap; }
+
+.about .row .image { flex: 1 1 45rem; }
+
+.about .row .image img { width: 100%; }
+
+.about .row .content { flex: 1 1 45rem; padding: 2rem; }
+
+.about .row .content h3 { font-size: 3rem; color: #fff; }
+
+.about .row .content p {
+    font-size: 1.6rem;
+    color: #ccc;
+    padding: 1rem 0;
+    line-height: 1.8;
+}
+
+/* --- PHẦN MENU (THỰC ĐƠN) ĐÃ CHÈN VÀO ĐÂY --- */
+.menu .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 7%;
+}
+
+.menu .box-container .box {
+    padding: 5rem;
+    text-align: center;
+    border: var(--border);
+    transition: 0.3s ease;
+}
+
+.menu .box-container .box img {
+    height: 12rem; /* Chỉnh ảnh to lên cho ngăn nắp */
+    margin-bottom: 2rem;
+}
+
+.menu .box-container .box h3 {
+    color: #fff;
+    font-size: 2rem;
+    padding: 1rem 0;
+}
+
+.menu .box-container .box .price {
+    color: #fff;
+    font-size: 2.5rem;
+    padding: 0.5rem 0;
+}
+
+.menu .box-container .box .price span {
+    color: #fff;
+    font-size: 1.5rem;
+    text-decoration: line-through;
+    font-weight: lighter;
+    margin-left: 1rem;
+}
+
+.menu .box-container .box:hover { background: #fff; }
+
+.menu .box-container .box:hover > * { color: var(--black); }
+
+.menu .box-container .box:hover .price span { color: var(--black); }
+
+/* --- KẾT THÚC PHẦN MENU --- */
+
+/* Products Section */
+.products .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 7%;
+}
+
+.products .box { text-align: center; border: var(--border); padding: 2rem; }
+
+.products .box .icons a {
+    height: 5rem; width: 5rem;
+    line-height: 5rem;
+    font-size: 2rem;
+    border: var(--border);
+    color: #fff;
+    margin: .3rem;
+}
+
+.products .box .icons a:hover { background: var(--main-color); }
+
+.products .box .image img { height: 25rem; }
+
+.products .box .content h3 { color: #fff; font-size: 2.5rem; padding: 1rem 0; }
+
+.products .box .content .stars i { font-size: 1.7rem; color: var(--main-color); }
+
+.products .box .content .price { color: #fff; font-size: 2.5rem; }
+
+.products .box .content .price span { font-size: 1.5rem; text-decoration: line-through; font-weight: lighter; }
+
+/* Review Section */
+.review .box-container {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax(30rem, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 7%;
+}
+
+.review .box { border: var(--border); text-align: center; padding: 3rem 2rem; }
+
+.review .box p { font-size: 1.5rem; line-height: 1.8; color: #e78888; padding: 2rem 0; }
+
+.review .box .user { height: 7rem; width: 7rem; border-radius: 50%; object-fit: cover; }
+
+.review .box h3 { padding: 1rem 0; font-size: 2rem; color: #fff; }
+
+.review .box .stars i { font-size: 1.5rem; color: var(--main-color); }
+
+/* Contact Section */
+.contact .row { display: flex; background: var(--black); flex-wrap: wrap; gap: 1rem; margin: 2rem 7%; }
+
+.contact .row .map { flex: 1 1 45rem; width: 100%; object-fit: cover; }
+
+.contact .row form { flex: 1 1 45rem; padding: 5rem 2rem; text-align: center; }
+
+.contact .row form h3 { text-transform: uppercase; font-size: 3.5rem; color: #fff; }
+
+.contact .row form .inputBox { display: flex; align-items: center; margin-top: 2rem; margin-bottom: 2rem; background: var(--bg); border: var(--border); }
+
+.contact .row form .inputBox span { color: #fff; font-size: 2rem; padding-left: 2rem; }
+
+.contact .row form .inputBox input { width: 100%; padding: 2rem; font-size: 1.7rem; color: #fff; text-transform: none; background: none; }
+
+.contact .row form .btn { width: 100%; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header .navbar {
+        position: absolute;
+        top: 100%; right: -100%;
+        background: #fff;
+        width: 30rem;
+        height: calc(100vh - 9.5rem);
+    }
+    .header .navbar.active { right: 0; }
+    .header .navbar a {
+        color: var(--black);
+        display: block;
+        margin: 1.5rem;
+        padding: .5rem;
+        font-size: 2rem;
+    }
+}
